@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "-opencode.provider.ollama",
+    "-opencode.provider.lmstudio",
+    "-opencode.provider.vllm"
+  ],
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@latest",
+          "--headless",
+          "--isolated"
+        ]
+      },
+      "gdb": {
+        "type": "local",
+        "command": [
+          "/home/tjagad/.local/share/gdb-mcp-venv/bin/gdb-mcp"
+        ]
+      },
+      "qemu": {
+        "type": "local",
+        "command": [
+          "/home/tjagad/.local/share/qemu-mcp-venv/bin/qemu-mcp"
+        ]
+      },
+      "gtags": {
+        "type": "local",
+        "command": [
+          "/home/tjagad/.local/share/gtags-mcp-venv/bin/mcp-gtags-server"
+        ]
+      }
+    }
+  }
+}
