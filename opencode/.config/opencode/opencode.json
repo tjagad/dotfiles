@@ -44,6 +44,12 @@
         "command": [
           "/home/tjagad/.local/share/gtags-mcp-venv/bin/mcp-gtags-server"
         ]
+      },
+      "lsp": {
+        "type": "local",
+        "command": [
+          "/home/tjagad/.local/share/karellen-lsp-mcp-venv/bin/karellen-lsp-mcp"
+        ]
       }
     }
   }
