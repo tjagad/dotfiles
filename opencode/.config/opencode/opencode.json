@@ -5,6 +5,16 @@
     "-opencode.provider.lmstudio",
     "-opencode.provider.vllm"
   ],
+  "lsp": {
+    "clangd": {
+      "command": [
+        "/home/tjagad/.local/share/nvim/mason/bin/clangd",
+        "--background-index",
+        "--clang-tidy=false"
+      ],
+      "extensions": [".c", ".h"]
+    }
+  },
   "mcp": {
     "servers": {
       "playwright": {
