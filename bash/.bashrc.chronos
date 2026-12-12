@@ -36,5 +36,6 @@ eval "$(fzf --bash)"
 
 eval "$(zoxide init bash)"
 
+[[ "$(type -t __bp_install)" == "function" ]] && __bp_install
 export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
 eval "$(starship init bash)"
