@@ -34,7 +34,7 @@ alias lta3="eza -lTag --level=3 --icons=auto"
 
 eval "$(fzf --bash)"
 
-eval "$(starship init bash)"
-export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
-
 eval "$(zoxide init bash)"
+
+export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
+eval "$(starship init bash)"
