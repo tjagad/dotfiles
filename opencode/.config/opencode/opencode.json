@@ -1,5 +1,43 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "omniai": {
+      "package": "@ai-sdk/openai",
+      "name": "OmniAI",
+      "settings": {
+        "baseURL": "https://sub.omniai.cc/v1"
+      },
+      "models": {
+        "gpt-6.1-sol": {
+          "name": "GPT-6.1 Sol"
+        },
+        "gpt-6-astra": {
+          "name": "GPT-6 Astra"
+        }
+      }
+    },
+    "xingchi": {
+      "package": "@ai-sdk/openai",
+      "name": "XingChi",
+      "settings": {
+        "baseURL": "https://api.xingchiapi.com/v1"
+      },
+      "models": {
+        "gpt-6.3-astra": {
+          "name": "GPT-6.3 Astra",
+          "limit": {
+            "context": 307200
+          }
+        },
+        "gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "limit": {
+            "context": 307200
+          }
+        }
+      }
+    }
+  },
   "plugins": [
     "-opencode.provider.ollama",
     "-opencode.provider.lmstudio",
@@ -13,6 +51,12 @@
         "--clang-tidy=false"
       ],
       "extensions": [".c", ".h"]
+    },
+    "semcode-lsp": {
+      "command": [
+        "semcode-lsp"
+      ],
+      "extensions": [".c", ".h", ".cpp", ".cc", ".rs", ".py", ".zig"]
     }
   },
   "mcp": {
@@ -30,25 +74,25 @@
       "gdb": {
         "type": "local",
         "command": [
-          "/home/tjagad/.local/share/gdb-mcp-venv/bin/gdb-mcp"
+          "/home/tjagad/.local/share/mcps/gdb-mcp-venv/bin/gdb-mcp"
         ]
       },
       "qemu": {
         "type": "local",
         "command": [
-          "/home/tjagad/.local/share/qemu-mcp-venv/bin/qemu-mcp"
+          "/home/tjagad/.local/share/mcps/qemu-mcp-venv/bin/qemu-mcp"
         ]
       },
       "gtags": {
         "type": "local",
         "command": [
-          "/home/tjagad/.local/share/gtags-mcp-venv/bin/mcp-gtags-server"
+          "/home/tjagad/.local/share/mcps/mcp-gtags-server-venv/bin/mcp-gtags-server"
         ]
       },
-      "lsp": {
+      "semcode-mcp": {
         "type": "local",
         "command": [
-          "/home/tjagad/.local/share/karellen-lsp-mcp-venv/bin/karellen-lsp-mcp"
+          "semcode-mcp"
         ]
       }
     }
