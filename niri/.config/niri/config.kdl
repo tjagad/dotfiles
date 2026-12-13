@@ -312,8 +312,10 @@ spawn-sh-at-startup "swaybg -i ~/Pictures/current"
 spawn-sh-at-startup "mako"
 spawn-sh-at-startup "swayosd-server"
 spawn-sh-at-startup "mouseless --config ~/.config/mouseless/mouseless.yaml"
-spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri:sway"
-spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP=niri && systemctl --user reset-failed xdg-desktop-portal-gtk.service xdg-desktop-portal.service"
+//spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri:sway"
+//spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+//spawn-sh-at-startup "systemctl --user stop xdg-desktop-portal xdg-desktop-portal-wlr && systemctl --user start xdg-desktop-portal-wlr"
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-sh-at-startup "waybar"
 
