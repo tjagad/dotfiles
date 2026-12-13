@@ -7,7 +7,7 @@
   "margin-bottom": -1,
   "passthrough": false,
   "modules-left": [
-    "ext/workspaces",
+    "niri/workspaces",
     // "wlr/taskbar"
     // "cffi/niri-taskbar"
     "cffi/niri_window_buttons"
@@ -19,7 +19,7 @@
     "battery",
     "clock"
   ],
-  "ext/workspaces": {
+  "niri/workspaces": {
     "icon-size": 32,
     "spacing": 32
   },
