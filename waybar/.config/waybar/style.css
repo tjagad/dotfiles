@@ -59,34 +59,46 @@ tooltip label{
 
 #workspaces {
   color: @content_main;
-	margin-right: 1.5px;
-	margin-left: 1.5px;
+  margin-right: 1.5px;
+  margin-left: 1.5px;
 }
+
 #workspaces button {
-  padding: 3px;
-  background: @bg_inactive;
-  color: @content_main;
-	transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
-	border-radius: 5px;
+  min-width: 0;
+  padding: 3px 12px;
+  background: transparent;
+  color: white;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
+
+#workspaces button label {
+  padding: 0;
+  margin: 0;
+}
+
 #workspaces button.active {
   background: @bg_active;
   color: @content_main;
-	border-bottom: 3px solid @catppuccin_mocha_sky;
+  border-bottom: 3px solid @catppuccin_mocha_sky;
 }
+
 #workspaces button.focused {
-  color: @bg_active;
   color: @content_main;
 }
+
 #workspaces button.urgent {
-	background:  rgba(255, 200, 0, 0.35);
-	border-bottom: 3px dashed @warning_color;
-	color: @warning_color;
+  background: rgba(255, 200, 0, 0.35);
+  border-bottom: 3px dashed @warning_color;
+  color: @warning_color;
 }
+
 #workspaces button:hover {
   background: @bg_hover;
-	color: @content_main;
-	border-radius: 5px;
+  color: @content_main;
+  border-bottom: 3px solid white;
+  border-radius: 5px;
 }
 
 #taskbar {
