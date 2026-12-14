@@ -31,3 +31,18 @@ for raw string literals, error log messages, comments, Kconfig options, or
 if both `semcode-mcp` and `gtags` fail to find the symbol.
 
 Never start a symbol or function lookup with `grep` or `rg`.
+
+## Available MCP Tools (via `execute`)
+
+### `semcode-mcp` (Primary semantic & call-graph index)
+
+- `find_function(name)` — jump to C function definition
+- `find_type(name)` — inspect struct, union, enum, or typedef definitions
+- `find_callers(name)` — list all functions calling `name`
+- `find_callees(name)` — list all functions called by `name`
+- `find_callchain(from, to)` — trace execution paths between two functions
+- `grep_functions(pattern)` — regex search scoped strictly to function bodies
+
+### `gtags` (Secondary GNU Global symbol index)
+
+- Query `gtags` via `execute` for preprocessor macros, `#ifdef`-guarded sy
