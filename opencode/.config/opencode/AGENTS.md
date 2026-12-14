@@ -13,3 +13,21 @@ call paths.
 - Default to operating within the current working directory and its subdirectories.
 - Access parent (`../`) or external directories only when explicitly requested
 or clearly needed for the task, letting the permission prompt confirm access.
+
+## Code Navigation & Symbol Search Priority
+
+When searching for functions, structs, types, macros, callers, callees, or
+symbol definitions/references in C/C++ or Linux kernel codebases, ALWAYS
+follow this strict order:
+
+1. **First — `semcode-mcp`:** Use `semcode-mcp` tools (`find_function`, `find_type`,
+`find_callers`, `find_callees`, `find_callchain`, `grep_functions`, `vgrep_functions`)
+as your primary tool for symbol lookup and call-graph traversal.
+2. **Second — `gtags`:** If `semcode-mcp` does not return a result (e.g.,
+preprocessor macros, `#ifdef`-guarded symbols, or assembly symbols), query
+the `gtags` MCP server next.
+3. **Last Resort — `grep` / `rg`:** Only use built-in `grep` or shell `rg`
+for raw string literals, error log messages, comments, Kconfig options, or
+if both `semcode-mcp` and `gtags` fail to find the symbol.
+
+Never start a symbol or function lookup with `grep` or `rg`.
