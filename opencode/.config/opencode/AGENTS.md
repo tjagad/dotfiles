@@ -7,6 +7,10 @@
 - Prefer `find_callchain` over firing multiple separate
   `find_calls` / `find_callers` / `find_callees` requests when tracing multi-hop
   call paths.
+- When calling `vgrep_functions`, always pass a small `limit` (e.g.,
+  `limit=10` to `15`) and issue 1–2 focused queries rather than 4 broad
+  queries in parallel.
+- Prefer `find_function` over reading whole `.c` files with `Read` unless
 
 ## Filesystem Scope Rules
 
