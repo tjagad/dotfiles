@@ -39,131 +39,73 @@
     }
   },
   "permissions": [
-    {
-      "action": "*",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "external_directory",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "read",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "read",
-      "resource": "*.env",
-      "effect": "deny"
-    },
-    {
-      "action": "read",
-      "resource": "*.env.*",
-      "effect": "deny"
-    },
-    {
-      "action": "read",
-      "resource": "*.env.example",
-      "effect": "allow"
-    },
-    {
-      "action": "glob",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "grep",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "list",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "lsp",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "edit",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "execute",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "webfetch",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "websearch",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "git *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git -C *",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "git --git-dir*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "git --work-tree*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "git push*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "git reset --hard*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "git clean*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "*&&*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "*;*",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "*|*",
-      "effect": "ask"
-    }
+    { "action": "*", "resource": "*", "effect": "ask" },
+
+    // Allow reading files & headers anywhere on disk (except .env secrets)
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "list", "resource": "*", "effect": "allow" },
+    { "action": "lsp", "resource": "*", "effect": "allow" },
+
+    // Allow semcode-mcp & gtags MCP queries without prompting
+    { "action": "semcode-mcp_*", "resource": "*", "effect": "allow" },
+    { "action": "gtags_*", "resource": "*", "effect": "allow" },
+    { "action": "execute", "resource": "*", "effect": "allow" },
+
+    // Keep edits & web fetches on ask
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "websearch", "resource": "*", "effect": "ask" },
+
+    // Safe read-only shell commands
+    { "action": "shell", "resource": "git *", "effect": "allow" },
+    { "action": "shell", "resource": "git -C *", "effect": "ask" },
+    { "action": "shell", "resource": "git --git-dir*", "effect": "ask" },
+    { "action": "shell", "resource": "git --work-tree*", "effect": "ask" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" },
+    { "action": "shell", "resource": "git clean*", "effect": "ask" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "scripts/get_maintainer.pl *", "effect": "allow" },
+    { "action": "shell", "resource": "scripts/checkpatch.pl *", "effect": "allow" },
+
+    // Block ripgrep from scanning hidden/ignored files or sensitive directories
+    { "action": "shell", "resource": "rg *--hidden*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *--no-ignore*", "effect": "deny" },
+    { "action": "shell", "resource": "rg * -u*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *--unrestricted*", "effect": "deny" },
+
+    { "action": "shell", "resource": "rg *{env:HOME}/.ssh*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *{env:HOME}/.aws*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *{env:HOME}/.gnupg*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *{env:HOME}/.config*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *~/.ssh*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *~/.aws*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *~/.gnupg*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *~/.config*", "effect": "deny" },
+
+    { "action": "read", "resource": "{env:HOME}/.ssh/*", "effect": "deny" },
+    { "action": "read", "resource": "{env:HOME}/.aws/*", "effect": "deny" },
+    { "action": "read", "resource": "{env:HOME}/.gnupg/*", "effect": "deny" },
+    { "action": "read", "resource": "~/.ssh/*", "effect": "deny" },
+    { "action": "read", "resource": "~/.aws/*", "effect": "deny" },
+    { "action": "read", "resource": "~/.gnupg/*", "effect": "deny" },
+
+    // Re-enforce ask on chained/piped shell commands
+    { "action": "shell", "resource": "*&&*", "effect": "ask" },
+    { "action": "shell", "resource": "*;*", "effect": "ask" },
+    { "action": "shell", "resource": "*|*", "effect": "ask" },
+
+    // Hide heavy MCPs from default agents
+    { "action": "playwright_*", "resource": "*", "effect": "deny" },
+    { "action": "gdb_*", "resource": "*", "effect": "deny" },
+    { "action": "qemu_*", "resource": "*", "effect": "deny" }
   ],
   "plugins": [
     "-opencode.provider.ollama",
@@ -173,23 +115,21 @@
   "lsp": {
     "clangd": {
       "command": [
-        "/home/tjagad/.local/share/nvim/mason/bin/clangd",
-        "--background-index",
-        "--clang-tidy=false"
+        "{env:HOME}/.local/share/nvim/mason/bin/clangd",
+        "--background-index=false",
+        "--clang-tidy=false",
+        "--pch-storage=memory",
+        "--limit-results=20",
+        "-j=2"
       ],
       "extensions": [".c", ".h"]
-    },
-    "semcode-lsp": {
-      "command": [
-        "semcode-lsp"
-      ],
-      "extensions": [".c", ".h", ".cpp", ".cc", ".rs", ".py", ".zig"]
     }
   },
   "mcp": {
     "servers": {
       "playwright": {
         "type": "local",
+        "enabled": false,
         "command": [
           "npx",
           "-y",
@@ -201,19 +141,19 @@
       "gdb": {
         "type": "local",
         "command": [
-          "/home/tjagad/.local/share/mcps/gdb-mcp-venv/bin/gdb-mcp"
+          "{env:HOME}/.local/share/mcps/gdb-mcp-venv/bin/gdb-mcp"
         ]
       },
       "qemu": {
         "type": "local",
         "command": [
-          "/home/tjagad/.local/share/mcps/qemu-mcp-venv/bin/qemu-mcp"
+          "{env:HOME}/.local/share/mcps/qemu-mcp-venv/bin/qemu-mcp"
         ]
       },
       "gtags": {
         "type": "local",
         "command": [
-          "/home/tjagad/.local/share/mcps/mcp-gtags-server-venv/bin/mcp-gtags-server"
+          "{env:HOME}/.local/share/mcps/mcp-gtags-server-venv/bin/mcp-gtags-server"
         ]
       },
       "semcode-mcp": {
@@ -224,6 +164,16 @@
           "8"
         ]
       }
+    }
+  },
+  "agents": {
+    "kernel-debug": {
+      "description": "Linux kernel runtime debugging with QEMU and GDB",
+      "mode": "primary",
+      "permissions": [
+        { "action": "gdb_*", "resource": "*", "effect": "allow" },
+        { "action": "qemu_*", "resource": "*", "effect": "allow" }
+      ]
     }
   }
 }
