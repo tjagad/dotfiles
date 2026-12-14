@@ -1,3 +1,5 @@
+.semcode.db/
+
 tmux/.config/tmux/plugins/tmux-battery/
 tmux/.config/tmux/plugins/tmux-fzf/
 tmux/.config/tmux/plugins/tmux/
