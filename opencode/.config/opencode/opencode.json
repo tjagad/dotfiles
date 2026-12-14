@@ -92,7 +92,9 @@
       "semcode-mcp": {
         "type": "local",
         "command": [
-          "semcode-mcp"
+          "semcode-mcp",
+          "--max-concurrent-requests",
+          "8"
         ]
       }
     }
