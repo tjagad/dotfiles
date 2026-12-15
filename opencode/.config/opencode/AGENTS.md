@@ -8,9 +8,13 @@
   `find_calls` / `find_callers` / `find_callees` requests when tracing multi-hop
   call paths.
 - When calling `vgrep_functions`, always pass a small `limit` (e.g.,
-  `limit=10` to `15`) and issue 1–2 focused queries rather than 4 broad
-  queries in parallel.
+  `limit=10` to `15`) and issue 1–2 focused plain-English queries rather than
+  4 broad queries in parallel.
 - Prefer `find_function` over reading whole `.c` files with `Read` unless
+  surrounding file-level context is strictly needed.
+- When calling `vgrep_functions` or `lore_search`, always pass a small `limit`
+  (e.g., `limit=10` to `20`) and prefer `vlore_similar_emails` for conceptual
+  mailing list searches.
 
 ## Filesystem Scope Rules
 
@@ -49,19 +53,20 @@ Never start a symbol or function lookup with `grep` or `rg`.
 - `find_callees(name)` — list all functions called by `name`
 - `find_callchain(from, to)` — trace execution paths between two functions
 - `grep_functions(pattern)` — regex search scoped strictly to function bodies
-(use for exact patterns/calls)
-- `vgrep_functions(query)` — semantic vector search over functions (use
-first when exploring unfamiliar subsystems or searching by behavior/concept)
+  (use for exact patterns/calls)
+- `vgrep_functions(query_text)` — semantic vector search over functions; pass
+  plain English descriptions of behavior/concepts (no regexes) and verify hits
+  with `find_function` and `find_callers`
 
 #### Git History & `lore.kernel.org` Archives
 
 - `dig(commit)` — find `lore.kernel.org` patch discussions and review threads
-linked to a git commit SHA/ref
+  linked to a git commit SHA/ref
 - `lore_search(...)` — search indexed `lore.kernel.org` emails by subject,
-sender, Message-ID, or keywords
+  sender, Message-ID, or keywords
 - `vlore_similar_emails(query_text)` — semantic vector search across indexed
-`lore.kernel.org` mailing list discussions (use to find design rationale,
-prior patch series, or upstream debates)
+  `lore.kernel.org` mailing list discussions (use to find design rationale,
+  prior patch series, or upstream debates)
 
 ### `gtags` (Secondary GNU Global symbol index)
 
