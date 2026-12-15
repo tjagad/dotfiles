@@ -55,6 +55,7 @@
     // Allow semcode-mcp & gtags MCP queries without prompting
     { "action": "semcode-mcp_*", "resource": "*", "effect": "allow" },
     { "action": "gtags_*", "resource": "*", "effect": "allow" },
+    { "action": "qmd_*", "resource": "*", "effect": "allow" },
     { "action": "execute", "resource": "*", "effect": "allow" },
 
     // Keep edits & web fetches on ask
@@ -162,6 +163,13 @@
           "semcode-mcp",
           "--max-concurrent-requests",
           "8"
+        ]
+      },
+      "qmd": {
+        "type": "local",
+        "command": [
+          "qmd",
+          "mcp"
         ]
       }
     }
