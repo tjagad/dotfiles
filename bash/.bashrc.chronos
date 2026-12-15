@@ -32,6 +32,9 @@ alias lta1="eza -lTag --level=1 --icons=auto"
 alias lta2="eza -lTag --level=2 --icons=auto"
 alias lta3="eza -lTag --level=3 --icons=auto"
 
+alias kindex='semcode-index -s . && semcode-index -s . --vectors && semcode-index --lore && semcode-index --lore --vectors && gtags -i && qmd update && qmd embed'
+alias kindex-fast='semcode-index -s . && semcode-index -s . --vectors && gtags -i'
+
 eval "$(fzf --bash)"
 
 eval "$(zoxide init bash)"
