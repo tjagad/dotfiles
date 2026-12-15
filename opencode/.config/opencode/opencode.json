@@ -8,11 +8,8 @@
         "baseURL": "https://sub.omniai.cc/v1"
       },
       "models": {
-        "gpt-6.1-sol": {
-          "name": "GPT-6.1 Sol"
-        },
-        "gpt-6-astra": {
-          "name": "GPT-6 Astra"
+        "gpt-6.3-astra": {
+          "name": "gpt-6.3-astra"
         }
       }
     },
