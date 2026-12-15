@@ -71,4 +71,18 @@ Never start a symbol or function lookup with `grep` or `rg`.
 ### `gtags` (Secondary GNU Global symbol index)
 
 - Query `gtags` via `execute` for preprocessor macros, `#ifdef`-guarded
-symbols, or assembly symbols missed by Tree-sitter.
+  symbols, or assembly symbols missed by Tree-sitter.
+
+### `qmd` (Arm64 Architecture & System Register Reference — `qmd://arm-spec/`)
+
+When analyzing `arch/arm64/` or `arch/arm64/kvm/` code involving system registers
+(`HCR_EL2`, `ESR_EL2`, `VTCR_EL2`, `SCTLR_EL1`, `ID_AA64*`, etc.), `sys_reg(...)`
+encodings, exception syndromes, stage-2 translation faults, or A64 instructions:
+
+1. Query `qmd` (targeting the `arm-spec` collection) first to look up the
+   register or instruction specification, bitfield offsets, reset values, trap
+   conditions, and ASL pseudocode.
+2. Only read raw files in `~/projects/docs/arm-spec-md/` directly if `qmd`
+   returns a specific document path that needs full-page inspection.
+3. Cross-check kernel bitfield macros (e.g., `ESR_ELx_*`, `HCR_*`, `VTCR_EL2_*`
+   in `arch/arm64/include/asm/`) against the spec before explaining hardware behavior.
