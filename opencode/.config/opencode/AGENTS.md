@@ -94,3 +94,15 @@ protocol or register details:
 
 Only read raw documentation files directly if `qmd` points to a specific file
 that needs full-page inspection.
+
+#### Discovery & Retrieval Order
+
+1. **Discover tools & paths first:** Before calling `qmd_get`, call `search`
+   (if needed) to check exact exposed `qmd` tool names and parameter schemas,
+   and run `qmd.query` / `qmd.status` to obtain exact indexed URIs
+   (`qmd://<collection>/<file>`). Never invent tool names (such as
+   `qmd.search`) or guess relative paths (such as `registers/HCR_EL2.md`).
+2. **Fetch only verified identifiers:** Pass an exact `qmd://...` URI or path
+   returned by `qmd` into `qmd_get`'s `file` argument.
+3. **Report misses cleanly:** If `qmd` returns no matching document, say so
+   instead of guessing unverified paths.
