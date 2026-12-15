@@ -25,19 +25,22 @@
 ## Code Navigation & Symbol Search Priority
 
 When searching for functions, structs, types, macros, callers, callees, or
-symbol definitions/references in C/C++ or Linux kernel codebases, ALWAYS
-follow this strict order:
+symbol definitions/references across Linux, TF-A, OP-TEE OS, or U-Boot, ALWAYS
+follow this order:
 
 1. **First — `semcode-mcp`:** Use `semcode-mcp` tools (`find_function`, `find_type`,
-   `find_callers`, `find_callees`, `find_callchain`, `grep_functions`, `vgrep_functions`,
-   `lore_search`, `dig`, `vlore_similar_emails`) as your primary tool for symbol
-   lookup, call-graph traversal, git history, and mailing list context.
-2. **Second — `gtags`:** If `semcode-mcp` does not return a result (e.g.,
-   preprocessor macros, `#ifdef`-guarded symbols, or assembly symbols), query
-   the `gtags` MCP server next.
-3. **Last Resort — `grep` / `rg`:** Only use built-in `grep` or shell `rg`
-   for raw string literals, error log messages, comments, Kconfig options, or
-   if both `semcode-mcp` and `gtags` fail to find the symbol.
+   `find_callers`, `find_callees`, `find_callchain`, `grep_functions`, `vgrep_functions`)
+   as your primary code and call-graph tool. Use `dig`, `lore_search`, and
+   `vlore_similar_emails` for Linux kernel git/mailing-list history (not TF-A,
+   OP-TEE, or U-Boot).
+2. **Second — `gtags`:** If `semcode-mcp` returns nothing—or for preprocessor
+   macros, `#ifdef`-guarded code, `.S` assembly symbols, linker scripts, or
+   Device Tree symbols—query `gtags` / `global` from the target repository root.
+   If `GTAGS` is missing in that repo, build it there (`gtags --quiet`) using
+   `~/.globalrc`.
+3. **Last Resort — `grep` / `rg`:** Use `grep` or `rg` only for string
+   literals, log/panic messages, comments, Kconfig/build options, or when both
+   `semcode-mcp` and `gtags` fail.
 
 Never start a symbol or function lookup with `grep` or `rg`.
 
@@ -73,16 +76,21 @@ Never start a symbol or function lookup with `grep` or `rg`.
 - Query `gtags` via `execute` for preprocessor macros, `#ifdef`-guarded
   symbols, or assembly symbols missed by Tree-sitter.
 
-### `qmd` (Arm64 Architecture & System Register Reference — `qmd://arm-spec/`)
+### `qmd` (Architecture & Firmware Documentation)
 
-When analyzing `arch/arm64/` or `arch/arm64/kvm/` code involving system registers
-(`HCR_EL2`, `ESR_EL2`, `VTCR_EL2`, `SCTLR_EL1`, `ID_AA64*`, etc.), `sys_reg(...)`
-encodings, exception syndromes, stage-2 translation faults, or A64 instructions:
+Use `qmd` for specifications and design/boot documentation rather than guessing
+protocol or register details:
 
-1. Query `qmd` (targeting the `arm-spec` collection) first to look up the
-   register or instruction specification, bitfield offsets, reset values, trap
-   conditions, and ASL pseudocode.
-2. Only read raw files in `~/projects/docs/arm-spec-md/` directly if `qmd`
-   returns a specific document path that needs full-page inspection.
-3. Cross-check kernel bitfield macros (e.g., `ESR_ELx_*`, `HCR_*`, `VTCR_EL2_*`
-   in `arch/arm64/include/asm/`) against the spec before explaining hardware behavior.
+- **`qmd://arm-spec/`:** System registers (`HCR_EL2`, `ESR_EL2`, `VTCR_EL2`,
+  `SCTLR_EL1`, `ID_AA64*`, etc.), `sys_reg(...)` encodings, exception
+  syndromes, stage-1/stage-2 translation, and A64 instructions. Cross-check
+  code macros against the spec before explaining hardware behavior.
+- **`qmd://tfa-docs/`:** TF-A boot stages, PSCI power/CPU state transitions,
+  SMCCC, and FF-A.
+- **`qmd://uboot-docs/`:** U-Boot Arm64 execution, FIT images, FDT/overlays,
+  and boot handoff behavior.
+- **`qmd://optee-docs/`:** OP-TEE OS architecture, secure/normal world
+  SMC/FF-A interactions, TAs, and boot flows.
+
+Only read raw documentation files directly if `qmd` points to a specific file
+that needs full-page inspection.
