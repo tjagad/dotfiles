@@ -33,6 +33,18 @@
           }
         }
       }
+    },
+    "subq": {
+      "package": "@ai-sdk/openai",
+      "name": "SubQ",
+      "settings": {
+        "baseURL": "https://api.subq.ai/v1"
+      },
+      "models": {
+        "subq-savant-latest": {
+          "name": "subq-savant-latest",
+        }
+      }
     }
   },
   "permissions": [
