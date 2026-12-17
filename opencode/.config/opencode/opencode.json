@@ -73,9 +73,12 @@
   "permissions": [
     { "action": "*", "resource": "*", "effect": "ask" },
 
-    // Allow reading files & headers anywhere on disk (except .env secrets)
-    { "action": "external_directory", "resource": "*", "effect": "ask" },
-    { "action": "external_directory", "resource": "{env:HOME}/projects/docs/arm-spec-md/*", "effect": "allow" },
+    // Hard boundary: no file outside this project directory, directly or
+    // indirectly. Checked before read/edit rules, and applied to shell's
+    // working directory plus any path its scanner can infer.
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    // Re-enable only if you really want to reach outside the project:
+    // { "action": "external_directory", "resource": "{env:HOME}/projects/docs/arm-spec-md/*", "effect": "allow" },
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "read", "resource": "*.env", "effect": "deny" },
     { "action": "read", "resource": "*.env.*", "effect": "deny" },
@@ -91,19 +94,27 @@
     { "action": "qmd_*", "resource": "*", "effect": "allow" },
     { "action": "execute", "resource": "*", "effect": "allow" },
 
-    // Keep edits & web fetches on ask
-    { "action": "edit", "resource": "*", "effect": "ask" },
+    // Asking a question or loading a skill shouldn't itself need approval
+    { "action": "question", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "*", "effect": "allow" },
+
+    // Edits inside the project are fine (the external boundary blocks outside);
+    // web access stays on ask.
+    { "action": "edit", "resource": "*", "effect": "allow" },
     { "action": "webfetch", "resource": "*", "effect": "ask" },
     { "action": "websearch", "resource": "*", "effect": "ask" },
 
     // Safe read-only shell commands
     { "action": "shell", "resource": "git *", "effect": "allow" },
     { "action": "shell", "resource": "git -C *", "effect": "ask" },
+    { "action": "shell", "resource": "git -c *", "effect": "ask" },
     { "action": "shell", "resource": "git --git-dir*", "effect": "ask" },
     { "action": "shell", "resource": "git --work-tree*", "effect": "ask" },
     { "action": "shell", "resource": "git push*", "effect": "ask" },
     { "action": "shell", "resource": "git reset --hard*", "effect": "ask" },
     { "action": "shell", "resource": "git clean*", "effect": "ask" },
+    { "action": "shell", "resource": "git config --global*", "effect": "deny" },
+    { "action": "shell", "resource": "git config --system*", "effect": "deny" },
     { "action": "shell", "resource": "rg *", "effect": "allow" },
     { "action": "shell", "resource": "ls *", "effect": "allow" },
     { "action": "shell", "resource": "scripts/get_maintainer.pl *", "effect": "allow" },
@@ -112,8 +123,9 @@
     // Block ripgrep from scanning hidden/ignored files or sensitive directories
     { "action": "shell", "resource": "rg *--hidden*", "effect": "deny" },
     { "action": "shell", "resource": "rg *--no-ignore*", "effect": "deny" },
-    { "action": "shell", "resource": "rg * -u*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *-u*", "effect": "deny" },
     { "action": "shell", "resource": "rg *--unrestricted*", "effect": "deny" },
+    { "action": "shell", "resource": "rg *--pre*", "effect": "deny" },
 
     { "action": "shell", "resource": "rg *{env:HOME}/.ssh*", "effect": "deny" },
     { "action": "shell", "resource": "rg *{env:HOME}/.aws*", "effect": "deny" },
@@ -131,10 +143,28 @@
     { "action": "read", "resource": "~/.aws/*", "effect": "deny" },
     { "action": "read", "resource": "~/.gnupg/*", "effect": "deny" },
 
-    // Re-enforce ask on chained/piped shell commands
-    { "action": "shell", "resource": "*&&*", "effect": "ask" },
-    { "action": "shell", "resource": "*;*", "effect": "ask" },
+    // No chaining or command substitution: one command per call.
+    // (Analyzable compound commands are split by the scanner and each part is
+    // checked separately, so these denies catch whole-command cases; an extra
+    // segment still has to match an allow rule on its own.)
+    { "action": "shell", "resource": "*;*", "effect": "deny" },
+    { "action": "shell", "resource": "*&&*", "effect": "deny" },
+    { "action": "shell", "resource": "*||*", "effect": "deny" },
+    { "action": "shell", "resource": "*`*", "effect": "deny" },
+    { "action": "shell", "resource": "*$(*", "effect": "deny" },
+    // Pipes stay on ask: a chain leg, but '|' also shows up in regexes.
     { "action": "shell", "resource": "*|*", "effect": "ask" },
+
+    // Never leave the project directory from a shell command
+    { "action": "shell", "resource": "*../*", "effect": "deny" },
+    { "action": "shell", "resource": "*..", "effect": "deny" },
+    { "action": "shell", "resource": "*~/*", "effect": "deny" },
+    { "action": "shell", "resource": "*$HOME*", "effect": "deny" },
+    { "action": "shell", "resource": "*${HOME}*", "effect": "deny" },
+    { "action": "shell", "resource": "/*", "effect": "deny" },
+    { "action": "shell", "resource": "* /*", "effect": "deny" },
+    { "action": "shell", "resource": "*=/*", "effect": "deny" },
+    { "action": "shell", "resource": "cd -", "effect": "deny" },
 
     // Hide heavy MCPs from default agents
     { "action": "playwright_*", "resource": "*", "effect": "deny" },
