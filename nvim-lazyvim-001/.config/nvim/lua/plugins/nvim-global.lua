@@ -23,7 +23,7 @@ local function prompt_query(mode, label)
 end
 
 return {
-  "rargo/nvim-global",
+  "tjagad/nvim-global",
   dependencies = {
     -- "nvim-telescope/telescope.nvim",
     "folke/trouble.nvim",
