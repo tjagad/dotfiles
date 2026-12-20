@@ -19,6 +19,7 @@
 # ==========================
 # # The config file consists of simple key-value pairs,
 # # separated by equals signs.
+font-family = Maple Mono NFMono Medium
 font-family = Maple Mono SemiBold
 font-family = RecMonoSmCasual Nerd Font Mono
 font-family = RecMonoLinear Nerd Font Mono
@@ -29,8 +30,9 @@ font-family = FiraCode Nerd Font Mono
 font-family = JetBrainsMono NFM Medium
 font-family = VictorMono NFM SemiBold
 font-family = RecMonoCasual Nerd Font Mono
-font-size = 12
-# window-padding-x = 2
+font-size = 13
+window-padding-x = 5
+window-padding-y = 5
 #
 # # Spacing around the equals sign does not matter.
 # # All of these are identical:
