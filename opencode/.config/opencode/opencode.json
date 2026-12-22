@@ -68,6 +68,26 @@
           "name": "subq-savant-latest",
         }
       }
+    },
+    "jarvis": {
+      "package": "@ai-sdk/openai",
+      "settings": {
+        "baseURL": "https://jarvisai.to/v1",
+      },
+      "models": {
+        "gpt-6.1-sol": {
+          "modelID": "gpt-6.1-sol",
+          "name": "GPT-6.1 Sol"
+        },
+        "gpt-6-astra": {
+          "modelID": "gpt-6-astra",
+          "name": "GPT-6 Astra"
+        },
+        "gpt-6.3-astra": {
+          "modelID": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra"
+        }
+      }
     }
   },
   "permissions": [
